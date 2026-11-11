@@ -12,8 +12,8 @@ open class Keypad(private val inputManager: InputManager) {
 
 	private val layouts = mapOf(
 		"d9bf35cac6ea4aa8e3d2e56aaf6548022165ff41" to Layout.COMPACT_QWERTY, // gxa535_qwerty
-		"f039f068d76b8ac29f9727f377ef44ee36f8876a" to Layout.GAMEPAD, // // gxa535_gamepad
-		"b1d7968bf965b884f53acbd93afcef9c147f49bc" to Layout.SUNDIAL, // // gxa535_media
+		"f039f068d76b8ac29f9727f377ef44ee36f8876a" to Layout.GAMEPAD, // gxa535_gamepad
+		"b1d7968bf965b884f53acbd93afcef9c147f49bc" to Layout.SUNDIAL, // gxa535_media
 		"a2169ecfa473854b09588692a30fe13505a1336f" to Layout.T9, // gxa535_phone
 		"4b53bdc1e69f8a01a615a2566ad4b81a26b0a972" to Layout.T9_NO_DPAD // gxa535_t9
 	)

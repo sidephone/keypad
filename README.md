@@ -5,7 +5,9 @@ A simple class that detects the current tile and notifies your app when the tile
 0. Copy `Keypad.kt` to your project and import it.
 1. Create a Keypad object.
 2. Call `keypad.listenForChanges()` to activate it.
-3. Use `keypad.layout.collectAsState().value` to get dynamic notifications when a tile has been inserted or removed. `value` is one of the enum items `Keypad.Layout`.
+3. Handle tile changes:
+	- _Option A:_ Use `keypad.layout.collectAsState().value` to get dynamic notifications when a tile has been inserted or removed. `value` is one of the enum items `Keypad.Layout`.
+	- _Option B:_ `Keypad.onChange()` will be called every time a tile has been inserted or removed. Implement it, to perform some action. The current tile can be obtained from `this.layout.value`.
 4. Call `keypad.stopListening()` when you do not need any more notifications. This will prevent memory leaks.
 
 See [ExampleUsage.kt](ExampleUsage.kt) for a complete example of an Activity displaying the current tile in a `Text` component.
