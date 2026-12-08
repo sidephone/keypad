@@ -19,32 +19,42 @@ open class Keypad(private val inputManager: InputManager) {
 	)
 
 	private var changeListener: InputManager.InputDeviceListener? = null
-	protected val layoutState = MutableStateFlow(Layout.NONE)
-	val layout: StateFlow<Layout> = layoutState
+	val layout = MutableStateFlow(Layout.NONE)
 
 
 	open fun onChange() {}
 
 
 	init {
-		layoutState.value = Layout.UNKNOWN
+		layout.value = Layout.UNKNOWN
 	}
 
 
 	fun detect() {
-		inputManager
-			.inputDeviceIds
-			.map(InputDevice::getDevice)
-			.forEach { detect(it) }
+		var newLayout = Layout.NONE
+
+		for (id in inputManager.inputDeviceIds) {
+			val device = InputDevice.getDevice(id) ?: continue
+			if (device.isVirtual || !device.supportsSource(InputDevice.SOURCE_KEYBOARD)) continue
+
+			val match = layouts[device.descriptor] ?: continue
+			newLayout = match
+			break
+		}
+
+		if (newLayout != layout.value) {
+			layout.value = newLayout
+			onChange()
+		}
 	}
 
 
 	protected open fun detect(device: InputDevice?) {
-		val oldLayout = layoutState.value
+		val oldLayout = layout.value
 
-		layoutState.value = Layout.NONE
+		layout.value = Layout.NONE
 
-		layoutState.value = if (
+		layout.value = if (
 			device != null
 			&& !device.isVirtual
 			&& device.supportsSource(InputDevice.SOURCE_KEYBOARD)
@@ -54,7 +64,7 @@ open class Keypad(private val inputManager: InputManager) {
 			Layout.NONE
 		}
 
-		if (oldLayout != layoutState.value) {
+		if (oldLayout != layout.value) {
 			onChange()
 		}
 	}
@@ -66,7 +76,7 @@ open class Keypad(private val inputManager: InputManager) {
 		if (changeListener == null) {
 			changeListener = object : InputManager.InputDeviceListener {
 				override fun onInputDeviceAdded(deviceId: Int) { detect(InputDevice.getDevice(deviceId)) }
-				override fun onInputDeviceRemoved(deviceId: Int) { layoutState.value = Layout.NONE; onChange() }
+				override fun onInputDeviceRemoved(deviceId: Int) { layout.value = Layout.NONE; onChange() }
 				override fun onInputDeviceChanged(deviceId: Int) { detect(InputDevice.getDevice(deviceId)) }
 			}
 		}

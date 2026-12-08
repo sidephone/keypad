@@ -7,7 +7,7 @@ class MainActivity : ComponentActivity() {
 
 		enableEdgeToEdge()
 		setContent {
-			CalculatorTheme {
+			AppTheme {
 				Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 
                     // print the current tile name
